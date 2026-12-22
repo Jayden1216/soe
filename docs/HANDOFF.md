@@ -18,13 +18,13 @@
 이 폴더는 `aetheria-chronicle` 저장소의 `soe/`와 `app-soe/`를 새 저장소용으로 옮겨 정리한 것이다. 주소와 경로는 이미 새 저장소에 맞췄다. 아직 git 저장소가 아니다.
 1. ~~GitHub에서 빈 공개 저장소 `soe` 만들기~~ (12-23 끝남, `gh`로 만들고 origin 연결까지 함)
    - 지완: 따로 받은 `android.yml`을 이 폴더의 `.github/workflows/android.yml`로 넣기. 보호된 위치라 옮길 때 자동으로 넣지 못했다. 이 파일이 없으면 앱이 빌드되지 않는다
-2. ~~이 폴더에서 `git init -b main` → 전체 커밋~~ (12-23 끝남. `.gitattributes`로 줄바꿈을 LF로 고정하고 `gradlew`에 실행 권한을 줬다) → `android.yml`을 넣어 커밋 → `git remote add origin https://github.com/Jayden1216/soe.git` → `git push -u origin main`
-3. 새 저장소 Settings › Pages에서 main / root 켜기
+2. ~~이 폴더에서 `git init -b main` → 전체 커밋~~ (12-23 끝남. `.gitattributes`로 줄바꿈을 LF로 고정하고 `gradlew`에 실행 권한을 줬다) → ~~origin 연결, 푸시~~ (12-23 끝남) → 남은 것: `android.yml`을 넣어 커밋하고 푸시
+3. ~~새 저장소 Settings › Pages에서 main / root 켜기~~ (12-23 끝남. 게임과 `privacy.html` 모두 200으로 열리고, 412×915로 띄워 신명까지 오류 없이 동작하는 것을 봤다)
 4. 확인: https://jayden1216.github.io/soe/ 에서 게임이 뜨는지, `/soe/privacy.html`이 열리는지, Actions 빌드와 가상 기기 검사가 통과하는지. 도메인이 같아서 웹 테스터의 진행은 그대로 이어진다
 5. 4번이 모두 된 뒤에만 예전 저장소를 정리한다: `soe/index.html`과 `soe/privacy.html`은 새 주소로 넘겨 주는 짧은 페이지로 바꾸고, `app-soe/`, `.github/workflows/soe-android.yml`, `supabase/`의 soe 파일, CLAUDE.md의 '쇠 먹는 밤' 부분을 지운다. 지우기 전에 지완에게 확인한다
 
 ### ~~2. 신명 때 흰 띠 고치기~~ (12-23 끝남)
-`drawSword`(281줄) 불꽃 세 겹마다 시작·끝 x를 따로 두고(빨강 bx+8~166, 먹 bx+16~142, 흰 56~132) 높이에 sin 모양을 곱해 양 끝에서 0이 되게 했다. 흰 겹은 손잡이와 칼끝 밖으로 나가지 않는다. 412×915 신명 화면에서 흰 띠가 없어진 것을 봤고, 광고 시험(`tests/ads.py`)도 `오류 []`로 통과했다. 아직 푸시 전이라 배포되지 않았다.
+`drawSword`(281줄) 불꽃 세 겹마다 시작·끝 x를 따로 두고(빨강 bx+8~166, 먹 bx+16~142, 흰 56~132) 높이에 sin 모양을 곱해 양 끝에서 0이 되게 했다. 흰 겹은 손잡이와 칼끝 밖으로 나가지 않는다. 412×915 신명 화면에서 흰 띠가 없어진 것을 봤고, 광고 시험(`tests/ads.py`)도 `오류 []`로 통과했다. 12-23 배포됨.
 
 ### 3. 업로드 키 (지완이 직접)
 `app/README.md`의 '업로드 키 만들기'대로 만들어 **새 저장소**의 Secrets에 넣는다. 넣은 뒤 Actions를 다시 돌려 '서명되지 않은 AAB' 경고가 사라졌는지 본다.
