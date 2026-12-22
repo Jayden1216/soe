@@ -16,7 +16,7 @@
 
 ### 1. 저장소 나누기
 이 폴더는 `aetheria-chronicle` 저장소의 `soe/`와 `app-soe/`를 새 저장소용으로 옮겨 정리한 것이다. 주소와 경로는 이미 새 저장소에 맞췄다. 아직 git 저장소가 아니다.
-1. 지완: GitHub에서 빈 공개 저장소 `soe` 만들기(README 추가하지 않기)
+1. ~~GitHub에서 빈 공개 저장소 `soe` 만들기~~ (12-23 끝남, `gh`로 만들고 origin 연결까지 함)
    - 지완: 따로 받은 `android.yml`을 이 폴더의 `.github/workflows/android.yml`로 넣기. 보호된 위치라 옮길 때 자동으로 넣지 못했다. 이 파일이 없으면 앱이 빌드되지 않는다
 2. ~~이 폴더에서 `git init -b main` → 전체 커밋~~ (12-23 끝남. `.gitattributes`로 줄바꿈을 LF로 고정하고 `gradlew`에 실행 권한을 줬다) → `android.yml`을 넣어 커밋 → `git remote add origin https://github.com/Jayden1216/soe.git` → `git push -u origin main`
 3. 새 저장소 Settings › Pages에서 main / root 켜기
