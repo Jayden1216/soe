@@ -19,20 +19,18 @@ const rep = (a, b) => { const n = s.split(a).length - 1; if (n !== 1) throw new 
 // 화면: 카메라 구멍을 피하고, 앱 전용 창 모양을 넣는다
 rep('initial-scale=1,maximum-scale=1"', 'initial-scale=1,maximum-scale=1,viewport-fit=cover"');
 rep('</style></head>', `:root{--sat:max(env(safe-area-inset-top,0px),var(--safe-area-inset-top,0px))}
-#hud{padding-top:calc(8px + var(--sat))}#info{top:calc(60px + var(--sat))}#skip{top:calc(10px + var(--sat))}#fight{padding-top:calc(12px + var(--sat))}
+#hud{padding-top:calc(6px + var(--sat))}#info{top:calc(60px + var(--sat))}#skip{top:calc(10px + var(--sat))}#fight{padding-top:calc(12px + var(--sat))}#toast{top:calc(64px + var(--sat))}#mod{padding-top:calc(12px + var(--sat))}
 .monov{position:absolute;inset:0;background:#16120ed8;display:grid;place-items:center;padding:12px;z-index:9}.trk{display:flex;gap:10px;align-items:center;font-size:14px}.trk input{width:20px;height:20px;accent-color:var(--red)}
 </style><script src="mon.js"></script></head>`);
 
 // 플레이 기록: 앱에서도 보내되 설정에서 끌 수 있다. 의견은 직접 보낼 때만 간다
-rep("VER='soe-0.5'", "VER='app-" + JSON.parse(readFileSync(join(HERE, 'package.json'))).version + "'");
+rep("VER='soe-0.6'", "VER='app-" + JSON.parse(readFileSync(join(HERE, 'package.json'))).version + "'");
 rep("on=(/github\\.io$/.test(location.hostname)||q.get('track')==='1')&&q.get('track')!=='0'", "on=()=>{try{return (JSON.parse(localStorage.getItem('soe_opt'))||{}).track!==false}catch(e){return true}}");
 rep('const send=(kind,o={},keep)=>{if(!on)return;', 'const send=(kind,o={},keep)=>{if(!on())return;');
 rep('fb(st,tx,wk){if(!on)return;', 'fb(st,tx,wk){');
 
 // 설정
-rep('<button data-r="fb">의견 보내기</button><button class="hot" data-r="x">닫기</button>`,m=>', '<label class="trk"><input type="checkbox" id="trk" ${OPT.track===false?"":"checked"}>게임을 고치는 데 쓸 플레이 기록 보내기</label><button data-r="fb">의견 보내기</button>${MON.settingsHTML()}<button class="hot" data-r="x">닫기</button>`,m=>{m.querySelector("#trk").onchange=e=>{OPT.track=e.target.checked;saveO()};return ');
-rep("m.querySelectorAll('input').forEach(i=>{i.oninput", "m.querySelectorAll('input[type=range]').forEach(i=>{i.oninput");
-rep("if(i.dataset.k==='sfx')S.clang()}}));", "if(i.dataset.k==='sfx')S.clang()}})});");
+rep('<button data-r="fb">의견 보내기</button><button class="hot" data-r="x">닫기</button>`,m=>{', '<label class="trk"><input type="checkbox" id="trk" ${OPT.track===false?"":"checked"}>게임을 고치는 데 쓸 플레이 기록 보내기</label><button data-r="fb">의견 보내기</button>${MON.settingsHTML()}<button class="hot" data-r="x">닫기</button>`,m=>{m.querySelector("#trk").onchange=e=>{OPT.track=e.target.checked;saveO()};');
 rep("if(k==='fb')await feedbackForm()}", "if(k==='fb')await feedbackForm();else await MON.settings(k)}");
 
 // 자리 1: 검이 부러졌을 때 되살리기 (땜쇠가 없고, 검이 이번 주 바칠 양의 절반 이상일 때만 묻는다)

@@ -16,7 +16,7 @@ app/            안드로이드 앱(Capacitor)
   src/mon.js      광고·광고 제거·뒤로 가기
   smoke.mjs       CI 가상 기기 실행 검사
   store/          스토어 그림과 소개 문구(listing.md). 조립 코드는 store/src/
-tests/          가짜 광고·결제 시험
+tests/          가짜 광고·결제 시험(ads.py), 화면과 기능 시험(ui.py)
 supabase/       플레이 기록 표와 분석 쿼리
 ```
 
@@ -35,6 +35,7 @@ supabase/       플레이 기록 표와 분석 쿼리
 cd app && npm ci
 MEDIA=skip MOCK=$PWD/../tests/mock.js node build-www.mjs   # 가짜 광고로 www/ 만들기(CDN 받기 생략)
 python3 ../tests/ads.py                                    # pip install playwright, 크롬 필요(CHROME으로 경로 지정)
+python3 ../tests/ui.py                                     # 화면·내기·공적·이어하기 시험. '실패'가 없어야 정상
 ```
 `오류 []`가 나오고 되살리기 3번째 창이 비어 있으면 정상이다. `window.__test=1`이면 `window.__E('코드')`로 게임 안의 변수와 함수를 부를 수 있다.
 
